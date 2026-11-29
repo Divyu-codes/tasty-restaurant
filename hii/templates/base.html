@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Tasty Restaurant{% endblock %}</title>
+
+    {% load static %}
+
+    <link rel="icon" type="image/png" sizes="32x32" href="{% static 'images/favicon.png' %}">
+    <link rel="icon" type="image/x-icon" href="{% static 'images/favicon.ico' %}">
+    <link rel="shortcut icon" type="image/x-icon" href="{% static 'images/favicon.ico' %}">
+    <link rel="apple-touch-icon" href="{% static 'images/favicon.png' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/index.css' %}">
+    {% block extra_head %}{% endblock %}
+
+    <style>
+        :root {
+            --accent: #ef6a5b;
+            --accent-dark: #d95547;
+            --accent-soft: #fff1ec;
+            --ink: #211917;
+            --muted: #6c625d;
+            --line: rgba(33, 25, 23, 0.1);
+            --surface: rgba(255, 251, 248, 0.92);
+            --shadow: 0 18px 45px rgba(33, 25, 23, 0.12);
+            --nav-bg-start: rgba(63, 40, 32, 0.97);
+            --nav-bg-end: rgba(34, 23, 20, 0.95);
+            --nav-text: rgba(255, 245, 237, 0.92);
+            --nav-text-muted: rgba(255, 230, 216, 0.74);
+            --nav-pill-bg: rgba(255, 244, 236, 0.08);
+            --nav-pill-border: rgba(255, 211, 174, 0.14);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            color: var(--ink);
+            padding-top: 76px;
+            background:
+                radial-gradient(circle at top left, rgba(239, 106, 91, 0.08), transparent 28%),
+                linear-gradient(180deg, #fffaf7 0%, #f7f1ec 100%);
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            width: 100%;
+            padding: 5px 16px;
+            display: block;
+            background:
+                linear-gradient(135deg, var(--nav-bg-start), var(--nav-bg-end)),
+                rgba(31, 23, 20, 0.92);
+            border: 0;
+            border-bottom: 1px solid rgba(255, 188, 131, 0.16);
+            box-shadow: 0 16px 42px rgba(28, 17, 13, 0.24);
+            backdrop-filter: blur(18px);
+        }
+
+        .nav-inner {
+            width: min(1240px, 100%);
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            min-height: 46px;
+        }
+
+        .navbar::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(120deg, rgba(255, 191, 131, 0.28), rgba(255, 251, 247, 0.04), rgba(239, 106, 91, 0.24));
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        .nav-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            text-decoration: none;
+            color: white;
+            min-width: fit-content;
+            position: relative;
+            z-index: 1;
+            padding: 3px 8px 3px 7px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, rgba(255, 248, 241, 0.98), rgba(244, 232, 220, 0.94));
+            border: 1px solid rgba(255, 209, 164, 0.38);
+            box-shadow: 0 12px 22px rgba(24, 14, 11, 0.18);
+        }
+
+        .brand-logo {
+            width: clamp(78px, 6.8vw, 94px);
+            height: auto;
+            display: block;
+            flex: 0 0 auto;
+            filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.18));
+        }
+
+        .brand-text {
+            display: block;
+            line-height: 1;
+        }
+
+        .brand-text h2 {
+            margin: 0;
+            font-size: 0.92rem;
+            font-weight: 800;
+            color: var(--nav-bg-start);
+            letter-spacing: 0.01em;
+        }
+
+        .brand-text p {
+            margin: 2px 0 0;
+            font-size: 0.58rem;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            color: var(--nav-bg-end);
+            text-transform: uppercase;
+        }
+
+        .nav-center {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+            justify-content: flex-end;
+            position: relative;
+            z-index: 1;
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin: 0;
+            padding: 3px;
+            border-radius: 999px;
+            background: linear-gradient(180deg, rgba(255, 245, 237, 0.08), rgba(255, 230, 216, 0.05));
+            border: 1px solid var(--nav-pill-border);
+            box-shadow: inset 0 1px 0 rgba(255, 245, 237, 0.06);
+        }
+
+        .nav-menu a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 32px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            color: var(--nav-text-muted);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.86rem;
+            transition: 0.25s ease;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active-link {
+            background: linear-gradient(135deg, rgba(255, 182, 118, 0.3), rgba(220, 116, 81, 0.26));
+            color: var(--nav-text);
+            box-shadow: inset 0 0 0 1px rgba(255, 238, 226, 0.08);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .nav-chip {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 32px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.25s ease;
+            white-space: nowrap;
+            font-size: 0.86rem;
+        }
+
+        .cart-chip {
+            background: linear-gradient(180deg, rgba(255, 245, 237, 0.12), rgba(255, 230, 216, 0.06));
+            color: var(--nav-text);
+            box-shadow: inset 0 0 0 1px rgba(255, 233, 218, 0.1);
+        }
+
+        .cart-chip:hover,
+        .login-chip:hover,
+        .logout-chip:hover {
+            transform: translateY(-1px);
+            filter: brightness(1.06);
+        }
+
+        .cart-count {
+            min-width: 20px;
+            height: 20px;
+            padding: 0 5px;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #ff9e66, #ef6a5b);
+            color: white;
+            font-size: 0.7rem;
+        }
+
+        .login-chip {
+            background: linear-gradient(135deg, #ffb66f 0%, #ef7a55 100%);
+            color: white;
+            box-shadow: 0 10px 24px rgba(239, 122, 85, 0.28);
+        }
+
+        .logout-chip {
+            background: linear-gradient(180deg, rgba(255, 245, 237, 0.12), rgba(255, 231, 220, 0.06));
+            color: var(--nav-text);
+            box-shadow: inset 0 0 0 1px rgba(255, 234, 220, 0.1);
+        }
+
+        .menu-toggle {
+            display: none;
+            width: 34px;
+            height: 34px;
+            border: 1px solid rgba(255, 219, 191, 0.16);
+            border-radius: 10px;
+            background: rgba(255, 245, 237, 0.08);
+            color: var(--nav-text);
+            font-size: 20px;
+            cursor: pointer;
+            position: relative;
+            z-index: 1;
+        }
+
+        .menu-toggle.is-open {
+            background: rgba(239, 122, 85, 0.2);
+            border-color: rgba(255, 188, 131, 0.3);
+        }
+
+        .menu-toggle:hover {
+            background: rgba(255, 245, 237, 0.14);
+        }
+
+        main {
+            min-height: 80vh;
+            padding: 12px 20px 0;
+        }
+
+        .flash-messages {
+            max-width: 1100px;
+            margin: 18px auto 0;
+            padding: 0 20px;
+        }
+
+        .flash-message {
+            margin-bottom: 12px;
+            padding: 12px 14px;
+            border-radius: 14px;
+            border: 1px solid #e4cfc7;
+            background: #fffaf8;
+            color: #5a352e;
+        }
+
+        .flash-message.success {
+            background: #eefaf2;
+            border-color: #b7e1c2;
+            color: #216738;
+        }
+
+        .flash-message.error {
+            background: #fff0f0;
+            border-color: #f5c2c7;
+            color: #b42318;
+        }
+
+        footer {
+            margin: 56px 14px 18px;
+            padding: 34px 28px 20px;
+            border-radius: 28px;
+            background:
+                radial-gradient(circle at top right, rgba(255, 173, 109, 0.14), transparent 24%),
+                linear-gradient(135deg, #201715 0%, #362523 55%, #241917 100%);
+            color: white;
+            box-shadow: 0 22px 48px rgba(31, 18, 15, 0.24);
+            border: 1px solid rgba(255, 213, 181, 0.08);
+        }
+
+        .footer-wrap {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.3fr 0.8fr 0.9fr 0.9fr;
+            gap: 24px;
+        }
+
+        .footer-brand {
+            max-width: 360px;
+        }
+
+        .footer-brand h3,
+        .footer-brand p,
+        .footer-heading,
+        .footer-list,
+        .footer-meta {
+            margin: 0;
+        }
+
+        .footer-brand h3 {
+            font-size: 1.35rem;
+            margin-bottom: 8px;
+        }
+
+        .footer-brand p {
+            color: rgba(255, 241, 233, 0.76);
+            line-height: 1.7;
+        }
+
+        .footer-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            margin-bottom: 14px;
+            border-radius: 999px;
+            background: rgba(255, 243, 236, 0.08);
+            border: 1px solid rgba(255, 215, 187, 0.12);
+            color: rgba(255, 238, 226, 0.88);
+            font-size: 0.82rem;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .footer-heading {
+            margin-bottom: 12px;
+            font-size: 1rem;
+            color: #ffd9bf;
+        }
+
+        .footer-list {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            gap: 10px;
+        }
+
+        .footer-list a,
+        .footer-meta {
+            text-decoration: none;
+            color: rgba(255, 241, 233, 0.76);
+            transition: 0.25s ease;
+            line-height: 1.7;
+        }
+
+        .footer-list a:hover {
+            color: #ffffff;
+        }
+
+        .footer-cta {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 18px;
+        }
+
+        .footer-cta a {
+            padding: 10px 14px;
+            border-radius: 999px;
+            text-decoration: none;
+            color: white;
+            background: rgba(255, 243, 236, 0.08);
+            border: 1px solid rgba(255, 217, 192, 0.1);
+            transition: 0.25s ease;
+        }
+
+        .footer-cta a:hover {
+            background: rgba(255, 243, 236, 0.16);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 22px auto 0;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 220, 198, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            color: rgba(255, 241, 233, 0.62);
+            font-size: 0.92rem;
+        }
+
+        .footer-heart {
+            color: #ff7b7b;
+            font-weight: 700;
+        }
+
+        @media(max-width: 900px) {
+            body {
+                padding-top: 76px;
+            }
+
+            .navbar {
+                padding: 6px 12px;
+            }
+
+            .nav-inner {
+                flex-wrap: wrap;
+                min-height: 0;
+            }
+
+            .footer-wrap {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .nav-center {
+                width: 100%;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 8px;
+            }
+
+            .menu-toggle {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .nav-menu,
+            .nav-actions {
+                width: 100%;
+                display: none;
+                flex-direction: column;
+                align-items: stretch;
+                background: linear-gradient(180deg, rgba(255, 245, 237, 0.08), rgba(255, 231, 220, 0.05));
+                border: 1px solid rgba(255, 214, 184, 0.14);
+                border-radius: 18px;
+                padding: 10px;
+                box-shadow: inset 0 1px 0 rgba(255, 245, 237, 0.06);
+            }
+
+            .nav-menu.active,
+            .nav-actions.active {
+                display: flex;
+            }
+
+            .nav-menu {
+                padding-top: 10px;
+            }
+
+            .nav-actions {
+                padding-top: 2px;
+            }
+
+            .nav-menu a,
+            .nav-chip {
+                width: 100%;
+            }
+        }
+
+        @media(max-width: 640px) {
+            body {
+                padding-top: 68px;
+            }
+
+            .navbar {
+                padding: 5px 10px;
+            }
+
+            .brand-logo {
+                width: 72px;
+            }
+
+            .brand-text h2 {
+                font-size: 0.82rem;
+            }
+
+            .brand-text p {
+                display: none;
+            }
+
+            footer {
+                margin-inline: 10px;
+                border-radius: 24px;
+                padding: 28px 18px 18px;
+            }
+
+            .footer-wrap {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a href="{% url 'index' %}" class="nav-brand">
+                <img src="{% static 'images/tasty-logo-navbar.svg' %}" alt="Tasty Restaurant logo" class="brand-logo">
+                <span class="brand-text">
+                    <h2>Tasty Restaurant</h2>
+                    <p>Fresh food, warm tables</p>
+                </span>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" type="button" onclick="toggleMenu()" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+
+            <div class="nav-center">
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="{% url 'index' %}" class="{% if request.path == '/' %}active-link{% endif %}">Home</a></li>
+                    <li><a href="{% url 'menu' %}" class="{% if '/menu/' in request.path %}active-link{% endif %}">Menu</a></li>
+                    <li><a href="{% url 'booking' %}" class="{% if '/booking/' in request.path %}active-link{% endif %}">Booking</a></li>
+                    <li><a href="{% url 'contact' %}" class="{% if '/contact/' in request.path %}active-link{% endif %}">Contact</a></li>
+                    <li><a href="{% url 'about' %}" class="{% if '/about/' in request.path %}active-link{% endif %}">About</a></li>
+                    {% if user.is_authenticated %}
+                    <li><a href="{% url 'booking_list' %}" class="{% if '/bookings/' in request.path %}active-link{% endif %}">My Bookings</a></li>
+                    <li><a href="{% url 'my_orders' %}" class="{% if '/my-orders/' in request.path %}active-link{% endif %}">My Orders</a></li>
+                    {% endif %}
+                </ul>
+
+                <div class="nav-actions" id="navActions">
+                    <a href="{% url 'cart' %}" class="nav-chip cart-chip">
+                        <span>Cart 🛒</span>
+                        <span class="cart-count">{{ cart_count }}</span>
+                    </a>
+                    {% if user.is_authenticated %}
+                    <a href="{% url 'logout' %}" class="nav-chip logout-chip">Logout {{ user.username }}</a>
+                    {% else %}
+                    <a href="{% url 'login' %}" class="nav-chip login-chip">Login / Signup 👤</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    {% if messages %}
+    <div class="flash-messages">
+        {% for message in messages %}
+        <div class="flash-message {{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <div class="footer-wrap">
+            <div class="footer-brand">
+                <div class="footer-badge">Fresh Food and Warm Tables</div>
+                <h3>Tasty Restaurant</h3>
+                <p>Fresh food, easy bookings, and smooth ordering in one place. Built to make dine-in and delivery feel simple and premium.</p>
+            </div>
+            <div>
+                <h4 class="footer-heading">Quick Links</h4>
+                <ul class="footer-list">
+                    <li><a href="{% url 'index' %}">Home</a></li>
+                    <li><a href="{% url 'menu' %}">Explore Menu</a></li>
+                    <li><a href="{% url 'booking' %}">Reserve Table</a></li>
+                    <li><a href="{% url 'contact' %}">Contact Us</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="footer-heading">Contact</h4>
+                <div class="footer-meta">Connaught Place, New Delhi</div>
+                <div class="footer-meta">+91 98765 43210</div>
+                <div class="footer-meta">+91 94528 84598</div>
+                <div class="footer-meta">+91 89523 45678</div>
+                <div class="footer-meta">+91 78901 23456</div>
+                <div class="footer-meta">hello@tastyrestaurant.com</div>
+            </div>
+            <div>
+                <h4 class="footer-heading">Timings</h4>
+                <div class="footer-meta">Opening Hours:-Mon to Sun: 11:00 AM</div>
+                <div class="footer-meta">Closing Hours:- 11:00 PM</div>
+                <div class="footer-cta">
+                    <a href="{% url 'menu' %}">Order Now</a>
+                    <a href="{% url 'booking' %}">Book Table</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; 2026 Tasty Restaurant. Made with heart <span class="footer-heart">♥</span></span>
+            <span>Made for better dining, booking, and delivery.</span>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const navMenu = document.getElementById('navMenu');
+            const navActions = document.getElementById('navActions');
+            const menuToggle = document.getElementById('menuToggle');
+            const isOpen = navMenu.classList.toggle('active');
+
+            navActions.classList.toggle('active', isOpen);
+            menuToggle.classList.toggle('is-open', isOpen);
+            menuToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        }
+    </script>
+
+    <script src="{% static 'js/style.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+
+</html>

@@ -1,0 +1,246 @@
+.hero-section::before {
+    content: '';
+    position: absolute;
+    inset: auto -10% -20% auto;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 186, 118, 0.35) 0%, rgba(255, 186, 118, 0) 72%);
+    pointer-events: none;
+}
+
+.hero-section::after {
+    content: '';
+    position: absolute;
+    inset: 20px auto auto 20px;
+    width: 180px;
+    height: 180px;
+    border-radius: 32px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+    transform: rotate(-8deg);
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    animation: heroRise 0.8s ease;
+}
+
+.hero-title,
+.section-head h2 {
+    letter-spacing: -0.03em;
+}
+
+.quick-card,
+.menu-card,
+.offer-card,
+.testimonial,
+.gallery-item,
+.stat-item {
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.quick-card::before,
+.menu-card::before,
+.offer-card::before,
+.testimonial::before,
+.stat-item::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255, 186, 118, 0.14), rgba(239, 106, 91, 0));
+    opacity: 0;
+    transition: opacity 0.28s ease;
+    pointer-events: none;
+}
+
+.quick-card:hover::before,
+.menu-card:hover::before,
+.offer-card:hover::before,
+.testimonial:hover::before,
+.stat-item:hover::before {
+    opacity: 1;
+}
+
+.quick-card:hover,
+.offer-card:hover,
+.testimonial:hover,
+.gallery-item:hover,
+.stat-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 48px rgba(33, 25, 23, 0.14);
+    border-color: rgba(239, 106, 91, 0.18);
+}
+
+.solid-btn,
+.ghost-btn,
+.filter-btn,
+.offer-btn,
+.add-cart-btn,
+.add-btn,
+.submit-btn,
+.checkout-btn,
+.cta-btn,
+.back-btn,
+.nav-chip {
+    position: relative;
+    overflow: hidden;
+}
+
+.solid-btn::after,
+.ghost-btn::after,
+.filter-btn::after,
+.offer-btn::after,
+.add-cart-btn::after,
+.add-btn::after,
+.submit-btn::after,
+.checkout-btn::after,
+.cta-btn::after,
+.back-btn::after,
+.nav-chip::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 80%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+    transition: left 0.45s ease;
+}
+
+.solid-btn:hover::after,
+.ghost-btn:hover::after,
+.filter-btn:hover::after,
+.offer-btn:hover::after,
+.add-cart-btn:hover::after,
+.add-btn:hover::after,
+.submit-btn:hover::after,
+.checkout-btn:hover::after,
+.cta-btn:hover::after,
+.back-btn:hover::after,
+.nav-chip:hover::after {
+    left: 130%;
+}
+
+.search-input-wrap,
+.menu-hero-card,
+.cart-summary-box,
+.checkout-section,
+.info-card,
+.booking-form,
+.side-card {
+    backdrop-filter: blur(10px);
+}
+
+.section-shell {
+    position: relative;
+    overflow: hidden;
+}
+
+.section-shell::before {
+    content: '';
+    position: absolute;
+    top: -80px;
+    right: -80px;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 186, 118, 0.12) 0%, rgba(255, 186, 118, 0) 72%);
+    pointer-events: none;
+}
+
+.filter-status {
+    padding-top: 4px;
+    font-weight: 500;
+}
+
+.gallery-item img {
+    transition: transform 0.4s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.06);
+}
+
+.offer-burst,
+.offer-badge,
+.save,
+.rating,
+.cart-count {
+    box-shadow: 0 8px 18px rgba(33, 25, 23, 0.12);
+}
+
+.menu-image::after,
+.gallery-item::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 45%;
+    background: linear-gradient(180deg, transparent 0%, rgba(33, 25, 23, 0.12) 100%);
+    pointer-events: none;
+}
+
+.offer-card {
+    background-image:
+        radial-gradient(circle at top right, rgba(255, 186, 118, 0.25), transparent 34%),
+        linear-gradient(180deg, #fff2eb 0%, #fff 100%);
+}
+
+.offer-btn,
+.offer-link {
+    box-shadow: 0 10px 24px rgba(33, 25, 23, 0.08);
+}
+
+.offers-livebar {
+    box-shadow: 0 16px 36px rgba(33, 25, 23, 0.18);
+}
+
+.quick-card h3,
+.offer-card h3,
+.menu-card h3,
+.menu-card h4 {
+    letter-spacing: -0.02em;
+}
+
+.testimonial {
+    background-image: linear-gradient(180deg, #ffffff 0%, #fff8f4 100%);
+}
+
+.gallery-item .overlay {
+    box-shadow: 0 12px 24px rgba(33, 25, 23, 0.12);
+}
+
+.whatsapp-icon {
+    animation: floatBob 2.8s ease-in-out infinite;
+}
+
+@keyframes heroRise {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes floatBob {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-section::before,
+    .hero-section::after {
+        display: none;
+    }
+}

@@ -1,0 +1,244 @@
+{% extends 'base.html' %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<style>
+    .login-section {
+        min-height: 70vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 20px;
+        background: linear-gradient(135deg, #fff5f2 0%, #ffe4dc 100%);
+    }
+
+    .login-card {
+        width: 100%;
+        max-width: 460px;
+        background: #ffffff;
+        border-radius: 24px;
+        box-shadow: 0 20px 50px rgba(34, 34, 34, 0.14);
+    }
+
+    .login-form-wrap {
+        padding: 55px 40px;
+    }
+
+    .login-form-wrap h1 {
+        margin: 0 0 10px;
+        font-size: clamp(1.9rem, 3vw, 2.5rem);
+        color: #201a19;
+    }
+
+    .login-subtitle {
+        margin: 0 0 24px;
+        color: #6a5a55;
+        line-height: 1.7;
+    }
+
+    .login-form-wrap form p {
+        margin-bottom: 16px;
+    }
+
+    .login-form-wrap label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: #333;
+    }
+
+    .login-form-wrap input {
+        width: 100%;
+        box-sizing: border-box;
+        margin-bottom: 0;
+        padding: 14px 16px;
+        border: 1px solid #e3c8c0;
+        background: #fffaf8;
+        border-radius: 14px;
+    }
+
+    .login-form-wrap input:focus {
+        outline: none;
+        border-color: #ff6b6b;
+        box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.15);
+    }
+
+    .login-error {
+        background: #fff0f0;
+        color: #b42318;
+        border: 1px solid #f5c2c7;
+        border-radius: 12px;
+        padding: 12px 14px;
+        margin-bottom: 18px;
+    }
+
+    .login-error ul {
+        margin: 0;
+        padding-left: 18px;
+    }
+
+    .field-errors {
+        margin-top: 8px;
+        color: #b42318;
+        font-size: 0.92rem;
+    }
+
+    .field-errors ul {
+        margin: 0;
+        padding-left: 18px;
+    }
+
+    .password-field-wrap {
+        position: relative;
+    }
+
+    .password-toggle {
+        margin-top: 10px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.92rem;
+        color: #6a5a55;
+        cursor: pointer;
+        user-select: none;
+    }
+
+    .password-toggle input {
+        margin: 0;
+        padding: 0;
+        width: 16px;
+        height: 16px;
+        accent-color: #e85a5a;
+    }
+
+    .login-btn {
+        width: 100%;
+        padding: 14px 18px;
+        border: none;
+        border-radius: 14px;
+        background: linear-gradient(135deg, #ff6b6b 0%, #e85a5a 100%);
+        color: white;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .login-btn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 12px 24px rgba(232, 90, 90, 0.24);
+    }
+
+    .login-help {
+        margin-top: 18px;
+        font-size: 0.95rem;
+        color: #666;
+        text-align: center;
+    }
+
+    .login-help a {
+        color: #e85a5a;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .login-help a:hover {
+        text-decoration: underline;
+    }
+
+    @media (max-width: 768px) {
+        .login-form-wrap {
+            padding: 35px 24px;
+        }
+    }
+</style>
+
+<section class="login-section">
+    <div class="login-card">
+        <div class="login-form-wrap">
+            <h1>Welcome Back</h1>
+            <p class="login-subtitle">Login with your customer email or username to check orders, bookings, and cart details.</p>
+
+            {% if form.errors %}
+            <div class="login-error">
+                <ul>
+                    {% for error in form.non_field_errors %}
+                    <li>{{ error }}</li>
+                    {% endfor %}
+                    {% for field in form %}
+                        {% for error in field.errors %}
+                        <li>{{ field.label }}: {{ error }}</li>
+                        {% endfor %}
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+
+            <form method="post" autocomplete="off">
+                {% csrf_token %}
+                {% if request.GET.next %}
+                <input type="hidden" name="next" value="{{ request.GET.next }}">
+                {% endif %}
+
+                <input type="text" name="frontend_dummy_user" autocomplete="username" style="display:none;">
+                <input type="password" name="frontend_dummy_pass" autocomplete="new-password" style="display:none;">
+
+                <p>
+                    <label for="{{ form.username.id_for_label }}">Email or Username</label>
+                    <input
+                        type="text"
+                        name="{{ form.username.html_name }}"
+                        id="{{ form.username.id_for_label }}"
+                        value="{{ form.username.value|default_if_none:'' }}"
+                        placeholder="Enter your email"
+                        autocomplete="off"
+                        autocapitalize="none"
+                        spellcheck="false"
+                        required>
+                    {% if form.username.errors %}
+                    <div class="field-errors">{{ form.username.errors }}</div>
+                    {% endif %}
+                </p>
+
+                <p>
+                    <label for="{{ form.password.id_for_label }}">Password</label>
+                    <div class="password-field-wrap">
+                        <input
+                            type="password"
+                            name="{{ form.password.html_name }}"
+                            id="{{ form.password.id_for_label }}"
+                            placeholder="Enter your password"
+                            autocomplete="new-password"
+                            required>
+                    </div>
+                    <label class="password-toggle" for="showPasswordToggle">
+                        <input type="checkbox" id="showPasswordToggle">
+                        <span>Show password</span>
+                    </label>
+                    {% if form.password.errors %}
+                    <div class="field-errors">{{ form.password.errors }}</div>
+                    {% endif %}
+                </p>
+
+                <button type="submit" class="login-btn">Login</button>
+            </form>
+
+            <div class="login-help">
+                Don't have an account? <a href="{% url 'signup' %}">Create one here</a>.
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    const loginPasswordInput = document.getElementById('{{ form.password.id_for_label }}');
+    const showPasswordToggle = document.getElementById('showPasswordToggle');
+
+    if (loginPasswordInput && showPasswordToggle) {
+        showPasswordToggle.addEventListener('change', function () {
+            loginPasswordInput.type = this.checked ? 'text' : 'password';
+        });
+    }
+</script>
+{% endblock %}

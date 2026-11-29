@@ -1,0 +1,528 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Menu - Tasty Restaurant{% endblock %}
+
+{% block content %}
+<style>
+    .menu-page {
+        display: grid;
+        gap: 24px;
+    }
+
+    .menu-hero,
+    .menu-panel {
+        padding: 32px 28px;
+        border-radius: 30px;
+        background: rgba(255, 251, 248, 0.94);
+        border: 1px solid rgba(33, 25, 23, 0.06);
+        box-shadow: 0 18px 45px rgba(33, 25, 23, 0.08);
+    }
+
+    .menu-hero {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 24px;
+        align-items: center;
+    }
+
+    .menu-hero h1 {
+        margin: 0 0 12px;
+        font-size: clamp(2rem, 4.5vw, 3.8rem);
+        line-height: 1.05;
+    }
+
+    .menu-hero p {
+        margin: 0;
+        color: #6f6662;
+        line-height: 1.8;
+    }
+
+    .menu-hero-card {
+        padding: 24px;
+        border-radius: 26px;
+        background: linear-gradient(135deg, #201a19 0%, #3b2c29 100%);
+        color: white;
+        box-shadow: 0 18px 45px rgba(33, 25, 23, 0.2);
+    }
+
+    .menu-hero-card strong {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 1.2rem;
+    }
+
+    .menu-hero-card p {
+        color: rgba(255, 255, 255, 0.8);
+    }
+
+    .menu-categories {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 22px;
+    }
+
+    .category-btn {
+        padding: 12px 18px;
+        border-radius: 999px;
+        border: 1px solid rgba(33, 25, 23, 0.08);
+        background: white;
+        cursor: pointer;
+        transition: 0.25s ease;
+    }
+
+    .category-btn.active,
+    .category-btn:hover {
+        background: #201a19;
+        color: white;
+    }
+
+    .menu-category {
+        display: none;
+    }
+
+    .menu-category.active {
+        display: block;
+    }
+
+    .menu-category h2 {
+        margin: 0 0 18px;
+        font-size: 1.8rem;
+    }
+
+    .menu-items-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 18px;
+    }
+
+    .menu-card {
+        overflow: hidden;
+        border-radius: 26px;
+        background: white;
+        box-shadow: 0 16px 40px rgba(33, 25, 23, 0.1);
+        border: 1px solid rgba(33, 25, 23, 0.06);
+        transition: 0.25s ease;
+    }
+
+    .menu-card:hover {
+        transform: translateY(-6px);
+    }
+
+    .menu-card img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+    }
+
+    .menu-card-body {
+        padding: 20px;
+    }
+
+    .menu-card-body h4 {
+        margin: 0 0 8px;
+        font-size: 1.2rem;
+    }
+
+    .menu-card-body p {
+        margin: 0 0 16px;
+        color: #6f6662;
+        line-height: 1.7;
+    }
+
+    .menu-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .price {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .old-price {
+        font-size: 0.88rem;
+        color: #9a8d88;
+        text-decoration: line-through;
+    }
+
+    .new-price {
+        font-size: 1.4rem;
+        color: #201a19;
+        font-weight: 700;
+        line-height: 1;
+    }
+
+    .save {
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: #d95547;
+    }
+
+    .add-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 18px;
+        border-radius: 999px;
+        text-decoration: none;
+        background: linear-gradient(135deg, #ffba76 0%, #ef6a5b 100%);
+        color: white;
+        font-weight: 600;
+        box-shadow: 0 12px 28px rgba(239, 106, 91, 0.22);
+    }
+
+    @media (max-width: 768px) {
+        .menu-hero {
+            grid-template-columns: 1fr;
+            padding: 24px 18px;
+        }
+
+        .menu-panel {
+            padding: 24px 18px;
+        }
+    }
+</style>
+
+<section class="menu-page">
+    <div class="menu-hero">
+        <div>
+            <h1>Our Menu</h1>
+            <p>Every section now feels cleaner and easier to scan. Browse by category, view strong visuals, and add items to cart without confusing layouts.</p>
+        </div>
+        <div class="menu-hero-card">
+            <strong>Chef Recommendation</strong>
+            <p>Start with our rich main-course specials, then pair them with desserts or chilled drinks for a complete experience.</p>
+        </div>
+    </div>
+
+    <div class="menu-panel">
+        <div class="menu-categories">
+            <button class="category-btn active" type="button" onclick="showCategory('appetizers', this)">Appetizers</button>
+            <button class="category-btn" type="button" onclick="showCategory('mains', this)">Main Course</button>
+            <button class="category-btn" type="button" onclick="showCategory('nonveg', this)">Non Veg</button>
+            <button class="category-btn" type="button" onclick="showCategory('desserts', this)">Desserts</button>
+            <button class="category-btn" type="button" onclick="showCategory('drinks', this)">Drinks</button>
+            <button class="category-btn" type="button" onclick="showCategory('soups', this)">Soup</button>
+            <button class="category-btn" type="button" onclick="showCategory('desi', this)">Desi</button>
+        </div>
+
+        <section id="appetizers" class="menu-category active">
+            <h2>Appetizers</h2>
+            <div class="menu-items-grid">
+                {% for item in items %}
+                {% if item.category == "appetizer" %}
+                <div class="menu-card">
+                    {% if item.image %}
+                    <img src="{{ item.image.url }}" alt="{{ item.name }}" class="menu-photo" data-fallback-src="{% static 'images/img1.jpeg' %}">
+                    {% elif item.name == "Veg Spring Rolls" %}
+                    <img src="{% static 'images/img1.jpeg' %}" alt="{{ item.name }}">
+                    {% elif item.name == "Crispy Corn" %}
+                    <img src="{% static 'images/imgc7.jpeg' %}" alt="{{ item.name }}">
+                    {% elif item.name == "Paneer Tikka" %}
+                    <img src="{% static 'images/img2.jpeg' %}" alt="{{ item.name }}">
+                    {% elif item.name == "Hara Bhara Kabab" %}
+                    <img src="{% static 'images/imgc8.jpeg' %}" alt="{{ item.name }}">
+                    {% elif item.name == "French Fries" %}
+                    <img src="{% static 'images/img3.jpeg' %}" alt="{{ item.name }}">
+                    {% elif item.name == "Cheese Garlic Bread" %}
+                    <img src="{% static 'images/imgc6.jpeg' %}" alt="{{ item.name }}">
+                    {% elif item.name == "Veg Burger" %}
+                    <img src="{% static 'images/imgc9.jpeg' %}" alt="{{ item.name }}">
+                    {% elif item.name == "Cheese Burger" %}
+                    <img src="{% static 'images/imgc10.jpeg' %}" alt="{{ item.name }}">
+                    {% else %}
+                    <img src="{% static 'images/img1.jpeg' %}" alt="{{ item.name }}">
+                    {% endif %}
+                    <div class="menu-card-body">
+                        <h4>{{ item.name }}</h4>
+                        <p>{{ item.description }}</p>
+                        <div class="menu-meta">
+                            <div class="price">
+                                <span class="old-price">Rs {{ item.price|floatformat:0 }}</span>
+                                <span class="new-price">Rs {{ item.offer_price }}</span>
+                                <span class="save">Save {{ item.discount_percent }}%</span>
+                            </div>
+                            <a href="{% url 'add_to_cart' item.id %}" class="add-btn">Add to Cart</a>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+                {% endfor %}
+            </div>
+        </section>
+
+        <section id="mains" class="menu-category">
+            <h2>Main Course</h2>
+            <div class="menu-items-grid">
+                {% for item in items %}
+                {% if item.category == "main" %}
+                <div class="menu-card">
+                    {% if item.image %}
+                    <img src="{{ item.image.url }}" alt="{{ item.name }}" class="menu-photo" data-fallback-src="{% static 'images/img4.jpeg' %}">
+                    {% elif item.name == "Paneer Butter Masala" %}
+                    <img src="{% static 'images/img4.jpeg' %}" alt="{{ item.name }}">
+                    {% elif item.name == "Veg Biryani" %}
+                    <img src="{% static 'images/img5.jpeg' %}" alt="{{ item.name }}">
+                    {% elif item.name == "Margherita Pizza" %}
+                    <img src="{% static 'images/img6.jpeg' %}" alt="{{ item.name }}">
+                    {% elif item.name == "Farmhouse Pizza" %}
+                    <img src="{% static 'images/imgf.jpeg' %}" alt="{{ item.name }}">
+                    {% elif item.name == "Cheese Burst Pizza" %}
+                    <img src="{% static 'images/imgc.jpeg' %}" alt="{{ item.name }}">
+                    {% elif item.name == "Veggie Supreme Pizza" %}
+                    <img src="{% static 'images/imgs.jpeg' %}" alt="{{ item.name }}">
+                    {% else %}
+                    <img src="{% static 'images/img4.jpeg' %}" alt="{{ item.name }}">
+                    {% endif %}
+                    <div class="menu-card-body">
+                        <h4>{{ item.name }}</h4>
+                        <p>{{ item.description }}</p>
+                        <div class="menu-meta">
+                            <div class="price">
+                                <span class="old-price">Rs {{ item.price|floatformat:0 }}</span>
+                                <span class="new-price">Rs {{ item.offer_price }}</span>
+                                <span class="save">Save {{ item.discount_percent }}%</span>
+                            </div>
+                            <a href="{% url 'add_to_cart' item.id %}" class="add-btn">Add to Cart</a>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+                {% endfor %}
+            </div>
+        </section>
+
+        <section id="nonveg" class="menu-category">
+            <h2>Non Veg</h2>
+            <div class="menu-items-grid">
+                {% for item in items %}
+                {% if item.category == "nonveg" %}
+                <div class="menu-card">
+                    {% if item.image %}
+                    <img src="{{ item.image.url }}" alt="{{ item.name }}" class="menu-photo" data-fallback-src="{% static 'images/img13.jpeg' %}">
+                    {% elif item.name == "Butter Chicken" %}
+                    <img src="{% static 'images/imgb.jpg' %}" alt="{{ item.name }}">
+                    {% elif item.name == "Chicken Biryani" %}
+                    <img src="{% static 'images/imgbb.jpeg' %}" alt="{{ item.name }}">
+                    {% elif item.name == "Chicken Tandoori" %}
+                    <img src="{% static 'images/imgt.jpeg' %}" alt="{{ item.name }}">
+                    {% else %}
+                    <img src="{% static 'images/img13.jpeg' %}" alt="{{ item.name }}">
+                    {% endif %}
+                    <div class="menu-card-body">
+                        <h4>{{ item.name }}</h4>
+                        <p>{{ item.description }}</p>
+                        <div class="menu-meta">
+                            <div class="price">
+                                <span class="old-price">Rs {{ item.price|floatformat:0 }}</span>
+                                <span class="new-price">Rs {{ item.offer_price }}</span>
+                                <span class="save">Save {{ item.discount_percent }}%</span>
+                            </div>
+                            <a href="{% url 'add_to_cart' item.id %}" class="add-btn">Add to Cart</a>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+                {% endfor %}
+            </div>
+        </section>
+
+        <section id="desserts" class="menu-category">
+            <h2>Desserts</h2>
+            <div class="menu-items-grid">
+                {% for item in items %}
+                {% if item.category == "dessert" %}
+                <div class="menu-card">
+                    {% if item.image %}
+                    <img src="{{ item.image.url }}" alt="{{ item.name }}" class="menu-photo" data-fallback-src="{% static 'images/img7.jpeg' %}">
+                    {% elif item.name == "Chocolate Cake" %}
+                    <img src="{% static 'images/img7.jpeg' %}" alt="{{ item.name }}">
+                    {% elif item.name == "Black Forest Cake" %}
+                    <img src="{% static 'images/imgc1.jpeg' %}" alt="{{ item.name }}">
+                    {% elif item.name == "Red Velvet Cake" %}
+                    <img src="{% static 'images/imgc2.jpeg' %}" alt="{{ item.name }}">
+                    {% elif item.name == "Butterscotch Cake" %}
+                    <img src="{% static 'images/imgc3.jpeg' %}" alt="{{ item.name }}">
+                    {% elif item.name == "Chocolate Pastry" %}
+                    <img src="{% static 'images/imgc4.jpeg' %}" alt="{{ item.name }}">
+                    {% elif item.name == "Pineapple Pastry" %}
+                    <img src="{% static 'images/imgc5.jpeg' %}" alt="{{ item.name }}">
+                    {% elif item.name == "Ice Cream Sundae" %}
+                    <img src="{% static 'images/img8.jpeg' %}" alt="{{ item.name }}">
+                    {% elif item.name == "Gulab Jamun" %}
+                    <img src="{% static 'images/img9.jpeg' %}" alt="{{ item.name }}">
+                    {% else %}
+                    <img src="{% static 'images/img7.jpeg' %}" alt="{{ item.name }}">
+                    {% endif %}
+                    <div class="menu-card-body">
+                        <h4>{{ item.name }}</h4>
+                        <p>{{ item.description }}</p>
+                        <div class="menu-meta">
+                            <div class="price">
+                                <span class="old-price">Rs {{ item.price|floatformat:0 }}</span>
+                                <span class="new-price">Rs {{ item.offer_price }}</span>
+                                <span class="save">Save {{ item.discount_percent }}%</span>
+                            </div>
+                            <a href="{% url 'add_to_cart' item.id %}" class="add-btn">Add to Cart</a>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+                {% endfor %}
+            </div>
+        </section>
+
+        <section id="drinks" class="menu-category">
+            <h2>Drinks</h2>
+            <div class="menu-items-grid">
+                {% for item in items %}
+                {% if item.category == "drink" %}
+                <div class="menu-card">
+                    {% if item.image %}
+                    <img src="{{ item.image.url }}" alt="{{ item.name }}" class="menu-photo" data-fallback-src="{% static 'images/img10.jpeg' %}">
+                    {% elif item.name == "Cold Coffee" %}
+                    <img src="{% static 'images/img10.jpeg' %}" alt="{{ item.name }}">
+                    {% elif item.name == "Fresh Lime Soda" %}
+                    <img src="{% static 'images/img11.jpeg' %}" alt="{{ item.name }}">
+                    {% elif item.name == "Mango Shake" %}
+                    <img src="{% static 'images/img12.jpeg' %}" alt="{{ item.name }}">
+                    {% else %}
+                    <img src="{% static 'images/img10.jpeg' %}" alt="{{ item.name }}">
+                    {% endif %}
+                    <div class="menu-card-body">
+                        <h4>{{ item.name }}</h4>
+                        <p>{{ item.description }}</p>
+                        <div class="menu-meta">
+                            <div class="price">
+                                <span class="old-price">Rs {{ item.price|floatformat:0 }}</span>
+                                <span class="new-price">Rs {{ item.offer_price }}</span>
+                                <span class="save">Save {{ item.discount_percent }}%</span>
+                            </div>
+                            <a href="{% url 'add_to_cart' item.id %}" class="add-btn">Add to Cart</a>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+                {% endfor %}
+            </div>
+        </section>
+
+        <section id="soups" class="menu-category">
+            <h2>Soup</h2>
+            <div class="menu-items-grid">
+                {% for item in items %}
+                {% if item.category == "soup" %}
+                <div class="menu-card">
+                    {% if item.image %}
+                    <img src="{{ item.image.url }}" alt="{{ item.name }}" class="menu-photo" data-fallback-src="{% static 'images/img11.jpeg' %}">
+                    {% elif item.name == "Tomato Soup" %}
+                    <img src="{% static 'images/img17.jpeg' %}" alt="{{ item.name }}">
+                    {% elif item.name == "Sweet Corn Soup" %}
+                    <img src="{% static 'images/img18.jpeg' %}" alt="{{ item.name }}">
+                    {% elif item.name == "Hot and Sour Soup" %}
+                    <img src="{% static 'images/img19.jpeg' %}" alt="{{ item.name }}">
+                    {% else %}
+                    <img src="{% static 'images/default.jpeg' %}" alt="{{ item.name }}">
+                    {% endif %}
+                    <div class="menu-card-body">
+                        <h4>{{ item.name }}</h4>
+                        <p>{{ item.description }}</p>
+                        <div class="menu-meta">
+                            <div class="price">
+                                <span class="old-price">Rs {{ item.price|floatformat:0 }}</span>
+                                <span class="new-price">Rs {{ item.offer_price }}</span>
+                                <span class="save">Save {{ item.discount_percent }}%</span>
+                            </div>
+                            <a href="{% url 'add_to_cart' item.id %}" class="add-btn">Add to Cart</a>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+                {% endfor %}
+            </div>
+        </section>
+
+        <section id="desi" class="menu-category">
+            <h2>Desi</h2>
+            <div class="menu-items-grid">
+                {% for item in items %}
+                {% if item.category == "desi" %}
+                <div class="menu-card">
+                    {% if item.image %}
+                    <img src="{{ item.image.url }}" alt="{{ item.name }}" class="menu-photo" data-fallback-src="{% static 'images/img5.jpeg' %}">
+                    {% elif item.name == "Dal Chawal" %}
+                    <img src="{% static 'images/img20.jpeg' %}" alt="{{ item.name }}">
+                    {% elif item.name == "Kadhi Chawal" %}
+                    <img src="{% static 'images/img21.jpeg' %}" alt="{{ item.name }}">
+                    {% elif item.name == "Aloo Naan" %}
+                    <img src="{% static 'images/img22.jpeg' %}" alt="{{ item.name }}">
+                    {% else %}
+                    <img src="{% static 'images/default.jpeg' %}" alt="{{ item.name }}">
+                    {% endif %}
+                    <div class="menu-card-body">
+                        <h4>{{ item.name }}</h4>
+                        <p>{{ item.description }}</p>
+                        <div class="menu-meta">
+                            <div class="price">
+                                <span class="old-price">Rs {{ item.price|floatformat:0 }}</span>
+                                <span class="new-price">Rs {{ item.offer_price }}</span>
+                                <span class="save">Save {{ item.discount_percent }}%</span>
+                            </div>
+                            <a href="{% url 'add_to_cart' item.id %}" class="add-btn">Add to Cart</a>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+                {% endfor %}
+            </div>
+        </section>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    function showCategory(categoryId, button) {
+        const categories = document.querySelectorAll('.menu-category');
+        const buttons = document.querySelectorAll('.category-btn');
+        const menuPhotos = document.querySelectorAll('.menu-photo');
+
+        categories.forEach(category => category.classList.remove('active'));
+        buttons.forEach(item => item.classList.remove('active'));
+
+        document.getElementById(categoryId).classList.add('active');
+        if (button) {
+            button.classList.add('active');
+        }
+
+        menuPhotos.forEach(photo => {
+            photo.addEventListener('error', function handleMenuImageError() {
+                const fallbackSrc = photo.dataset.fallbackSrc;
+                if (fallbackSrc && photo.src !== fallbackSrc) {
+                    photo.src = fallbackSrc;
+                }
+                photo.removeEventListener('error', handleMenuImageError);
+            });
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        const menuPhotos = document.querySelectorAll('.menu-photo');
+        menuPhotos.forEach(photo => {
+            photo.addEventListener('error', function handleMenuImageError() {
+                const fallbackSrc = photo.dataset.fallbackSrc;
+                if (fallbackSrc && photo.src !== fallbackSrc) {
+                    photo.src = fallbackSrc;
+                }
+                photo.removeEventListener('error', handleMenuImageError);
+            });
+        });
+    });
+</script>
+{% endblock %}

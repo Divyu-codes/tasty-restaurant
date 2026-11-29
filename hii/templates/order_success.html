@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="container" style="padding: 48px 0 72px;">
+    <div style="max-width: 860px; margin: 0 auto; display: grid; gap: 24px;">
+        <div style="padding: 32px 28px; border-radius: 28px; background: linear-gradient(135deg, #fff6ef 0%, #ffffff 100%); border: 1px solid rgba(33, 25, 23, 0.08); box-shadow: 0 20px 45px rgba(33, 25, 23, 0.08);">
+            <div style="display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px; border-radius: 999px; background: #fff6d9; color: #8a5b00; font-weight: 600;">Awaiting Admin Approval</div>
+            <h2 style="margin: 18px 0 10px; font-size: clamp(2rem, 4vw, 3rem);">Your order has been placed</h2>
+            <p style="margin: 0; color: #6f6662; line-height: 1.8;">Admin will review your order first. It will be accepted only after admin approval, and admin can also reject it.</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px;">
+            <div style="padding: 24px; border-radius: 24px; background: #ffffff; border: 1px solid rgba(33, 25, 23, 0.08);">
+                <div style="font-size: 0.86rem; color: #8a7f79; text-transform: uppercase; letter-spacing: 0.08em;">Order ID</div>
+                <div style="margin-top: 10px; font-size: 1.3rem; font-weight: 700; color: #211917;">{{ order_code }}</div>
+            </div>
+            <div style="padding: 24px; border-radius: 24px; background: #ffffff; border: 1px solid rgba(33, 25, 23, 0.08);">
+                <div style="font-size: 0.86rem; color: #8a7f79; text-transform: uppercase; letter-spacing: 0.08em;">Approval Status</div>
+                <div style="margin-top: 10px; font-size: 1.3rem; font-weight: 700; color: #211917;">Pending</div>
+                <div style="margin-top: 6px; color: #6f6662;">Delivery details will appear after admin accepts the order.</div>
+            </div>
+            <div style="padding: 24px; border-radius: 24px; background: #ffffff; border: 1px solid rgba(33, 25, 23, 0.08);">
+                <div style="font-size: 0.86rem; color: #8a7f79; text-transform: uppercase; letter-spacing: 0.08em;">Bill Total</div>
+                <div style="margin-top: 10px; font-size: 1.3rem; font-weight: 700; color: #211917;">Rs. {{ total }}</div>
+            </div>
+            <div style="padding: 24px; border-radius: 24px; background: #ffffff; border: 1px solid rgba(33, 25, 23, 0.08);">
+                <div style="font-size: 0.86rem; color: #8a7f79; text-transform: uppercase; letter-spacing: 0.08em;">Payment Method</div>
+                <div style="margin-top: 10px; font-size: 1.3rem; font-weight: 700; color: #211917;">{{ payment_method }}</div>
+            </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 24px;">
+            <div style="padding: 28px; border-radius: 26px; background: #ffffff; border: 1px solid rgba(33, 25, 23, 0.08);">
+                <h3 style="margin-top: 0;">Order Review Status</h3>
+                <div style="display: grid; gap: 14px;">
+                    <div>
+                        <strong>Current Status:</strong> {{ delivery_status }}
+                    </div>
+                    <div>
+                        <strong>Approval:</strong> Pending admin action
+                    </div>
+                    <div>
+                        <strong>Order Placed At:</strong> {{ placed_at|date:"d M Y, h:i A" }}
+                    </div>
+                </div>
+            </div>
+
+            <div style="padding: 28px; border-radius: 26px; background: #fffaf7; border: 1px solid rgba(33, 25, 23, 0.08);">
+                <h3 style="margin-top: 0;">Delivery To</h3>
+                <div style="display: grid; gap: 14px;">
+                    <div>
+                        <strong>Name:</strong> {{ delivery_name }}
+                    </div>
+                    <div>
+                        <strong>Phone:</strong> {{ delivery_phone }}
+                    </div>
+                    <div>
+                        <strong>Address:</strong> {{ delivery_address }}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div style="display: flex; gap: 14px; flex-wrap: wrap;">
+            <a href="{% url 'my_orders' %}" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: 999px; text-decoration: none; background: #201a19; color: #fff; font-weight: 600;">Track My Order</a>
+            <a href="{% url 'menu' %}" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: 999px; text-decoration: none; background: linear-gradient(135deg, #ffba76 0%, #ef6a5b 100%); color: #fff; font-weight: 600;">Order More</a>
+            <a href="{% url 'index' %}" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: 999px; text-decoration: none; background: #fff; color: #211917; font-weight: 600; border: 1px solid rgba(33, 25, 23, 0.12);">Back to Home</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

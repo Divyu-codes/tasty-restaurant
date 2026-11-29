@@ -1,0 +1,613 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Tasty Restaurant - Home{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/frontpage.css' %}">
+<link rel="stylesheet" href="{% static 'css/index-page.css' %}">
+<style>
+    .customer-love-section {
+        padding-top: 22px !important;
+        padding-bottom: 20px !important;
+    }
+
+    .customer-love-section .section-head {
+        margin-bottom: 14px !important;
+    }
+
+    .customer-love-section .love-summary {
+        display: grid !important;
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        gap: 18px !important;
+        margin-bottom: 0 !important;
+        align-items: stretch !important;
+    }
+
+    .customer-love-section .love-summary-card {
+        min-height: 320px !important;
+        padding: 28px 24px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        border-radius: 24px !important;
+    }
+
+    .customer-love-section .love-summary-card strong {
+        margin-bottom: 14px !important;
+        font-size: 2.35rem !important;
+        line-height: 1.05 !important;
+    }
+
+    .customer-love-section .love-summary-card span {
+        display: block !important;
+        font-size: 1.05rem !important;
+        line-height: 1.8 !important;
+    }
+
+    .customer-love-section .testimonials-grid {
+        display: none !important;
+    }
+
+    @media (max-width: 980px) {
+        .customer-love-section .love-summary {
+            grid-template-columns: 1fr 1fr !important;
+        }
+
+        .customer-love-section .love-summary-card {
+            min-height: 230px !important;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .customer-love-section .love-summary {
+            grid-template-columns: 1fr !important;
+        }
+
+        .customer-love-section .love-summary-card {
+            min-height: 190px !important;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<section class="hero-section">
+    <div class="hero-overlay">
+        <div class="hero-content">
+            <div class="eyebrow">Chef-picked menu and smooth bookings</div>
+            <h1 class="hero-title">Fresh flavors for every <span>craving</span>.</h1>
+            <p class="hero-subtitle">Explore signature dishes, reserve tables in seconds, and grab real offers that instantly guide you to the right items.</p>
+            <div class="hero-buttons">
+                <a href="#menu" class="solid-btn">Browse Popular Dishes</a>
+                <a href="{% url 'booking' %}" class="ghost-btn">Book a Table</a>
+            </div>
+            <div class="hero-stat-row">
+                <div class="hero-stat">
+                    <strong>30 min</strong>
+                    <span>fast delivery window</span>
+                </div>
+                <div class="hero-stat">
+                    <strong>4.8/5</strong>
+                    <span>guest satisfaction score</span>
+                </div>
+                <div class="hero-stat">
+                    <strong>200+</strong>
+                    <span>favorite dishes served</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="quick-strip">
+    <div class="quick-card">
+        <h3>Curated Daily Menu</h3>
+        <p>Popular items, strong visuals, and quick add-to-cart actions without extra clicks.</p>
+    </div>
+    <div class="quick-card">
+        <h3>Simple Booking Flow</h3>
+        <p>Reserve a table with clear validation and instant confirmation feedback.</p>
+    </div>
+    <div class="quick-card">
+        <h3>Offers That Actually Work</h3>
+        <p>Each deal now filters the menu or sends users to a useful next step instead of dead clicks.</p>
+    </div>
+</section>
+
+<section class="section-shell" id="table-booking">
+    <div class="section-head">
+        <div>
+            <h2>Trusted By Food Lovers</h2>
+            <p>We have refreshed the storefront to feel cleaner, more premium, and easier to use across desktop and mobile.</p>
+        </div>
+    </div>
+    <div class="stats-grid">
+        <div class="stat-item">
+            <div class="stat-number" data-target="25000">0</div>
+            <div class="stat-label">Happy Customers</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number" data-target="5000">0</div>
+            <div class="stat-label">Orders Daily</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number" data-target="50">0</div>
+            <div class="stat-label">Chefs</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number" data-target="200">0</div>
+            <div class="stat-label">Dishes</div>
+        </div>
+    </div>
+</section>
+
+<section class="section-shell" id="menu">
+    <div class="section-head">
+        <div>
+            <h2>Popular Picks</h2>
+            <p>Search by dish name, switch category filters, or use the deal cards below to instantly narrow the menu.</p>
+        </div>
+    </div>
+
+    <div class="search-wrap">
+        <div class="search-input-wrap">
+            <input type="text" id="foodSearch" placeholder="Search for biryani, coffee, tikka...">
+        </div>
+        <button type="button" class="filter-btn" id="searchButton">Search</button>
+        <button type="button" class="filter-btn" id="clearFiltersButton">Clear Filters</button>
+    </div>
+
+    <div class="categories">
+        <button class="cat-btn active" type="button" data-cat="all">All</button>
+        <button class="cat-btn" type="button" data-cat="appetizer">Appetizers</button>
+        <button class="cat-btn" type="button" data-cat="main">Main Course</button>
+        <button class="cat-btn" type="button" data-cat="nonveg">Non Veg</button>
+        <button class="cat-btn" type="button" data-cat="dessert">Desserts</button>
+        <button class="cat-btn" type="button" data-cat="drink">Drinks</button>
+        <button class="cat-btn" type="button" data-cat="soup">Soup</button>
+        <button class="cat-btn" type="button" data-cat="desi">Desi</button>
+    </div>
+    <div class="filter-status" id="filterStatus">Showing all menu items.</div>
+
+    <div class="menu-grid" id="menuItems">
+        {% for item in items %}
+        <div class="menu-card" data-name="{{ item.name|lower }}" data-cat="{{ item.category|lower }}">
+            <div class="menu-image">
+                {% if item.image %}
+                <img src="{{ item.image.url }}" alt="{{ item.name }}" class="menu-photo" data-fallback-src="{% static 'images/img1.jpeg' %}">
+                {% elif item.name == "Veg Spring Rolls" %}
+                <img src="{% static 'images/img1.jpeg' %}" alt="{{ item.name }}">
+                {% elif item.name == "Crispy Corn" %}
+                <img src="{% static 'images/imgc7.jpeg' %}" alt="{{ item.name }}">
+                {% elif item.name == "Paneer Tikka" %}
+                <img src="{% static 'images/img2.jpeg' %}" alt="{{ item.name }}">
+                {% elif item.name == "Hara Bhara Kabab" %}
+                <img src="{% static 'images/imgc8.jpeg' %}" alt="{{ item.name }}">
+                {% elif item.name == "French Fries" %}
+                <img src="{% static 'images/img3.jpeg' %}" alt="{{ item.name }}">
+                {% elif item.name == "Cheese Garlic Bread" %}
+                <img src="{% static 'images/imgc6.jpeg' %}" alt="{{ item.name }}">
+                {% elif item.name == "Veg Burger" %}
+                <img src="{% static 'images/imgc9.jpeg' %}" alt="{{ item.name }}">
+                {% elif item.name == "Cheese Burger" %}
+                <img src="{% static 'images/imgc10.jpeg' %}" alt="{{ item.name }}">
+                {% elif item.name == "Paneer Butter Masala" %}
+                <img src="{% static 'images/img4.jpeg' %}" alt="{{ item.name }}">
+                {% elif item.name == "Veg Biryani" %}
+                <img src="{% static 'images/img5.jpeg' %}" alt="{{ item.name }}">
+                {% elif item.name == "Margherita Pizza" %}
+                <img src="{% static 'images/img6.jpeg' %}" alt="{{ item.name }}">
+                {% elif item.name == "Farmhouse Pizza" %}
+                <img src="{% static 'images/imgf.jpeg' %}" alt="{{ item.name }}">
+                {% elif item.name == "Cheese Burst Pizza" %}
+                <img src="{% static 'images/imgc.jpeg' %}" alt="{{ item.name }}">
+                {% elif item.name == "Veggie Supreme Pizza" %}
+                <img src="{% static 'images/imgs.jpeg' %}" alt="{{ item.name }}">
+                {% elif item.name == "Butter Chicken" %}
+                <img src="{% static 'images/imgb.jpg' %}" alt="{{ item.name }}">
+                {% elif item.name == "Chicken Biryani" %}
+                <img src="{% static 'images/imgbb.jpeg' %}" alt="{{ item.name }}">
+                {% elif item.name == "Chicken Tandoori" %}
+                <img src="{% static 'images/imgt.jpeg' %}" alt="{{ item.name }}">
+                {% elif item.name == "Chocolate Cake" %}
+                <img src="{% static 'images/img7.jpeg' %}" alt="{{ item.name }}">
+                {% elif item.name == "Black Forest Cake" %}
+                <img src="{% static 'images/imgc1.jpeg' %}" alt="{{ item.name }}">
+                {% elif item.name == "Red Velvet Cake" %}
+                <img src="{% static 'images/imgc2.jpeg' %}" alt="{{ item.name }}">
+                {% elif item.name == "Butterscotch Cake" %}
+                <img src="{% static 'images/imgc3.jpeg' %}" alt="{{ item.name }}">
+                {% elif item.name == "Chocolate Pastry" %}
+                <img src="{% static 'images/imgc4.jpeg' %}" alt="{{ item.name }}">
+                {% elif item.name == "Pineapple Pastry" %}
+                <img src="{% static 'images/imgc5.jpeg' %}" alt="{{ item.name }}">
+                {% elif item.name == "Ice Cream Sundae" %}
+                <img src="{% static 'images/img8.jpeg' %}" alt="{{ item.name }}">
+                {% elif item.name == "Gulab Jamun" %}
+                <img src="{% static 'images/img9.jpeg' %}" alt="{{ item.name }}">
+                {% elif item.name == "Cold Coffee" %}
+                <img src="{% static 'images/img10.jpeg' %}" alt="{{ item.name }}">
+                {% elif item.name == "Fresh Lime Soda" %}
+                <img src="{% static 'images/img11.jpeg' %}" alt="{{ item.name }}">
+                {% elif item.name == "Mango Shake" %}
+                <img src="{% static 'images/img12.jpeg' %}" alt="{{ item.name }}">
+                {% elif item.name == "Tomato Soup" %}
+                <img src="{% static 'images/img17.jpeg' %}" alt="{{ item.name }}">
+                {% elif item.name == "Sweet Corn Soup" %}
+                <img src="{% static 'images/img18.jpeg' %}" alt="{{ item.name }}">
+                {% elif item.name == "Hot and Sour Soup" %}
+                <img src="{% static 'images/img19.jpeg' %}" alt="{{ item.name }}">
+                {% elif item.name == "Dal Chawal" %}
+                <img src="{% static 'images/img20.jpeg' %}" alt="{{ item.name }}">
+                {% elif item.name == "Kadhi Chawal" %}
+                <img src="{% static 'images/img21.jpeg' %}" alt="{{ item.name }}">
+                {% elif item.name == "Aloo Naan" %}
+                <img src="{% static 'images/img22.jpeg' %}" alt="{{ item.name }}">
+                {% else %}
+                <img src="{% static 'images/default.jpeg' %}" alt="{{ item.name }}">
+                {% endif %}
+                <div class="offer-badge">{{ item.discount_percent }}% Off</div>
+            </div>
+            <div class="menu-info">
+                <div class="menu-header">
+                    <div>
+                        <h3>{{ item.name }}</h3>
+                    </div>
+                    <div class="rating">4.8 rating</div>
+                </div>
+                <p>{{ item.description|truncatewords:12 }}</p>
+                <div class="menu-footer">
+                    <div class="price">
+                        <span class="old-price">Rs {{ item.price|floatformat:0 }}</span>
+                        <span class="new-price">Rs {{ item.offer_price }}</span>
+                        <span class="save">Save {{ item.discount_percent }}%</span>
+                    </div>
+                    <a href="{% url 'add_to_cart' item.id %}" class="add-cart-btn">Add to Cart</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="quick-card">
+            <h3>No menu items yet</h3>
+            <p>Add items from the admin panel to show products here.</p>
+        </div>
+        {% endfor %}
+        <div class="testimonial">
+            <div class="stars">★★★★★</div>
+            <p>"The starters arrived hot, the table was ready on time, and the service team handled our family booking perfectly."</p>
+            <div class="customer">
+                <img src="{% static 'images/img4.jpeg' %}" alt="Kavya Mehta">
+                <div>
+                    <strong>Kavya Mehta</strong><br>
+                    <span>Chandigarh</span>
+                </div>
+            </div>
+        </div>
+        <div class="testimonial">
+            <div class="stars">★★★★★</div>
+            <p>"I used the homepage booking form and it was done in seconds. The whole site looks much more premium now."</p>
+            <div class="customer">
+                <img src="{% static 'images/img7.jpeg' %}" alt="Nisha Verma">
+                <div>
+                    <strong>Nisha Verma</strong><br>
+                    <span>Jaipur</span>
+                </div>
+            </div>
+        </div>
+        <div class="testimonial">
+            <div class="stars">★★★★★</div>
+            <p>"Dessert add-ons and cold coffee were excellent. The offer buttons helped us quickly find what we wanted."</p>
+            <div class="customer">
+                <img src="{% static 'images/img10.jpeg' %}" alt="Arjun Rao">
+                <div>
+                    <strong>Arjun Rao</strong><br>
+                    <span>Pune</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-shell" id="table-booking">
+    <div class="section-head">
+        <div>
+            <h2>Table Booking</h2>
+            <p>Give visitors a direct and visible path to reserve a table without hunting through the navigation.</p>
+        </div>
+        <a href="{% url 'booking' %}" class="solid-btn">Open Booking Page</a>
+    </div>
+    <div class="booking-promo">
+        <div class="booking-promo-main">
+            <span class="booking-kicker">Direct Reservation</span>
+            <h3>Reserve your table in a few seconds.</h3>
+            <p>Our booking flow is ready for lunch meetings, family dinners, and special occasions. Visitors can confirm a reservation with clear form fields and instant feedback.</p>
+            <div class="booking-points">
+                <span>Fast reservation form</span>
+                <span>Special requests supported</span>
+                <span>Perfect for couples, families, and groups</span>
+            </div>
+            <a href="{% url 'booking' %}" class="ghost-btn">Book Your Table Now</a>
+        </div>
+        <div class="booking-mini-grid">
+            <div class="booking-form-card booking-form-panel">
+                <div class="booking-form-head">
+                    <div>
+                        <h4>Mini Booking Form</h4>
+                        <p>Reserve directly from the homepage.</p>
+                    </div>
+                    <span class="booking-form-badge">2 min</span>
+                </div>
+                <form method="post" action="{% url 'index' %}#table-booking" autocomplete="off" class="booking-mini-form">
+                    {% csrf_token %}
+                    <input type="hidden" name="form_source" value="home_booking">
+                    <div class="booking-form-grid">
+                        <div class="full-width booking-field">
+                            <label class="booking-field-label" for="{{ booking_form.name.id_for_label }}">Full Name</label>
+                            <div class="booking-control">{{ booking_form.name }}</div>
+                            {% if booking_form.name.errors %}<div class="inline-error">{{ booking_form.name.errors|striptags }}</div>{% endif %}
+                        </div>
+                        <div class="full-width booking-field">
+                            <label class="booking-field-label" for="{{ booking_form.email.id_for_label }}">Email Address</label>
+                            <div class="booking-control">{{ booking_form.email }}</div>
+                            {% if booking_form.email.errors %}<div class="inline-error">{{ booking_form.email.errors|striptags }}</div>{% endif %}
+                        </div>
+                        <div class="booking-field">
+                            <label class="booking-field-label" for="{{ booking_form.phone.id_for_label }}">Phone Number</label>
+                            <div class="booking-control">{{ booking_form.phone }}</div>
+                            {% if booking_form.phone.errors %}<div class="inline-error">{{ booking_form.phone.errors|striptags }}</div>{% endif %}
+                        </div>
+                        <div class="booking-field">
+                            <label class="booking-field-label" for="{{ booking_form.guests.id_for_label }}">Guests</label>
+                            <div class="booking-control">{{ booking_form.guests }}</div>
+                            {% if booking_form.guests.errors %}<div class="inline-error">{{ booking_form.guests.errors|striptags }}</div>{% endif %}
+                        </div>
+                        <div class="booking-field">
+                            <label class="booking-field-label" for="{{ booking_form.date.id_for_label }}">Booking Date</label>
+                            <div class="booking-control">{{ booking_form.date }}</div>
+                            {% if booking_form.date.errors %}<div class="inline-error">{{ booking_form.date.errors|striptags }}</div>{% endif %}
+                        </div>
+                        <div class="booking-field">
+                            <label class="booking-field-label" for="{{ booking_form.time.id_for_label }}">Booking Time</label>
+                            <div class="booking-control">{{ booking_form.time }}</div>
+                            {% if booking_form.time.errors %}<div class="inline-error">{{ booking_form.time.errors|striptags }}</div>{% endif %}
+                        </div>
+                        <div class="full-width booking-field">
+                            <label class="booking-field-label" for="{{ booking_form.special_requests.id_for_label }}">Special Request</label>
+                            <div class="booking-control">{{ booking_form.special_requests }}</div>
+                            {% if booking_form.special_requests.errors %}<div class="inline-error">{{ booking_form.special_requests.errors|striptags }}</div>{% endif %}
+                        </div>
+                    </div>
+                    <div class="booking-form-note">Quick booking for lunch, dinner, and special plans.</div>
+                    <button type="submit" class="solid-btn booking-form-submit">Reserve from Home</button>
+                </form>
+            </div>
+            <div class="booking-mini-card">
+                <h4>Best Time</h4>
+                <p>Reserve early for evening hours and weekends to get the most comfortable seating.</p>
+            </div>
+            <div class="booking-mini-card">
+                <h4>Group Friendly</h4>
+                <p>Use the request box to mention birthdays, larger parties, or preferred seating.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-shell">
+    <div class="section-head">
+        <div>
+            <h2>Live Offers</h2>
+            <p>These offer buttons now perform actual actions by filtering the menu or moving the user to the right conversion page.</p>
+        </div>
+    </div>
+    <div class="offers-livebar">
+        <strong><span class="offer-pulse"></span> Live now</strong>
+        <span>Tap any offer to instantly filter the menu and highlight the best matching dishes.</span>
+    </div>
+    <div class="offers-grid">
+        <div class="offer-card">
+            <div class="offer-top">
+                <div class="offer-copy">
+                    <strong>Buy 1 Get 1 Free 🍕</strong>
+                    <h3>On all medium pizzas</h3>
+                </div>
+                <span class="offer-burst">BOGO</span>
+            </div>
+            <p>Order any medium pizza and get another one free for the perfect sharing combo.</p>
+            <div class="offer-price">
+                <span class="old">Rs 599</span>
+                <span class="new">2 for 1</span>
+            </div>
+            <div class="offer-actions">
+                <button type="button" class="offer-btn" data-offer-label="Buy 1 Get 1 Free" data-offer-category="main" data-offer-search="pizza">Grab Offer</button>
+                <a href="{% url 'menu' %}" class="offer-link">View Pizzas</a>
+            </div>
+            <div class="offer-note">Best for pizza lovers and group orders.</div>
+        </div>
+        <div class="offer-card">
+            <div class="offer-top">
+                <div class="offer-copy">
+                    <strong>Happy Hours 🕒</strong>
+                    <h3>Flat 30% OFF (5-7 PM)</h3>
+                </div>
+                <span class="offer-burst">30% OFF</span>
+            </div>
+            <p>Visit during happy hours and enjoy a flat 30% discount on your favorite menu picks.</p>
+            <div class="offer-price">
+                <span class="old">Rs 499</span>
+                <span class="new">Rs 349</span>
+            </div>
+            <div class="offer-actions">
+                {% if happy_hours_offer.requires_login %}
+                <a href="{% url 'login' %}" class="offer-link">Login to Unlock</a>
+                {% elif happy_hours_offer.available %}
+                <a href="{% url 'activate_happy_hours' %}" class="offer-link">Activate Offer</a>
+                {% else %}
+                <span class="offer-link" style="opacity: 0.6; pointer-events: none;">Cooling Down</span>
+                {% endif %}
+                <a href="{% url 'booking' %}" class="offer-link">Book Slot</a>
+            </div>
+            <div class="offer-note">
+                Perfect for evening visits and snack-time orders.
+                {% if happy_hours_offer.message %} {{ happy_hours_offer.message }}{% endif %}
+            </div>
+        </div>
+        <div class="offer-card">
+            <div class="offer-top">
+                <div class="offer-copy">
+                    <strong>Free Delivery 🚚</strong>
+                    <h3>On orders above ₹299</h3>
+                </div>
+                <span class="offer-burst">FREE</span>
+            </div>
+            <p>Place a qualifying order above Rs 299 and get your meal delivered without extra charges.</p>
+            <div class="offer-price">
+                <span class="old">Delivery fee</span>
+                <span class="new">Rs 0</span>
+            </div>
+            <div class="offer-actions">
+                {% if free_delivery_offer.requires_login %}
+                <a href="{% url 'login' %}" class="offer-link">Login to Unlock</a>
+                {% elif free_delivery_offer.available %}
+                <a href="{% url 'activate_free_delivery' %}" class="offer-link">Activate Offer</a>
+                {% else %}
+                <span class="offer-link" style="opacity: 0.6; pointer-events: none;">Cooling Down</span>
+                {% endif %}
+                <a href="{% url 'cart' %}" class="offer-link">Go to Cart</a>
+            </div>
+            <div class="offer-note">
+                Great for family meals and value-friendly ordering.
+                {% if free_delivery_offer.message %} {{ free_delivery_offer.message }}{% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-shell customer-love-section">
+    <div class="section-head">
+        <div>
+            <h2>Customer Love</h2>
+            <p>Short proof points that keep the page feeling active and trustworthy without relying on broken sliders.</p>
+        </div>
+    </div>
+    <div class="love-summary">
+        <div class="love-summary-card">
+            <strong>4.8/5</strong>
+            <span>Average guest rating across dine-in, delivery, and reservations.</span>
+        </div>
+        <div class="love-summary-card">
+            <strong>2,500+</strong>
+            <span>Repeat customers who come back for our best-selling dishes.</span>
+        </div>
+        <div class="love-summary-card">
+            <strong>30 min</strong>
+            <span>Fast preparation and delivery for popular meals and combos.</span>
+        </div>
+        <div class="love-summary-card">
+            <strong>Top Picks</strong>
+            <span>Biryani, pizza, coffee, and desserts stay highest rated every week.</span>
+        </div>
+    </div>
+    <div class="testimonials-grid">
+        <div class="testimonial">
+            <div class="stars">★★★★★</div>
+            <p>"Best biryani I have had in a long time. The interface is simple and ordering feels much smoother now."</p>
+            <div class="customer">
+                <img src="{% static 'images/img2.jpeg' %}" alt="Rahul Sharma">
+                <div>
+                    <strong>Rahul Sharma</strong><br>
+                    <span>Mumbai</span>
+                </div>
+            </div>
+        </div>
+        <div class="testimonial">
+            <div class="stars">★★★★★</div>
+            <p>"The booking flow is quick, menu cards look premium, and all the buttons lead somewhere useful."</p>
+            <div class="customer">
+                <img src="{% static 'images/img8.jpeg' %}" alt="Priya Singh">
+                <div>
+                    <strong>Priya Singh</strong><br>
+                    <span>Delhi</span>
+                </div>
+            </div>
+        </div>
+        <div class="testimonial">
+            <div class="stars">★★★★★</div>
+            <p>"Loved the desserts and the improved navigation. It is much easier to move from browsing to checkout."</p>
+            <div class="customer">
+                <img src="{% static 'images/img11.jpeg' %}" alt="Amit Patel">
+                <div>
+                    <strong>Amit Patel</strong><br>
+                    <span>Bengaluru</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-shell">
+    <div class="section-head">
+        <div>
+            <h2>Gallery</h2>
+            <p>Fresh local images keep the site fast and avoid remote-image failures.</p>
+        </div>
+    </div>
+    <div class="gallery-grid">
+        <div class="gallery-item">
+            <img src="{% static 'images/img5.jpeg' %}" alt="Veg Biryani Platter">
+            <div class="overlay">Veg Biryani Special</div>
+        </div>
+        <div class="gallery-item">
+            <img src="{% static 'images/img6.jpeg' %}" alt="Margherita Pizza">
+            <div class="overlay">Fresh Oven Pizza</div>
+        </div>
+        <div class="gallery-item">
+            <img src="{% static 'images/img4.jpeg' %}" alt="Paneer Butter Masala">
+            <div class="overlay">Creamy Paneer Curry</div>
+        </div>
+        <div class="gallery-item">
+            <img src="{% static 'images/img7.jpeg' %}" alt="Chocolate Cake">
+            <div class="overlay">Dessert Showcase</div>
+        </div>
+        <div class="gallery-item">
+            <img src="{% static 'images/img10.jpeg' %}" alt="Cold Coffee">
+            <div class="overlay">Cold Coffee Bar</div>
+        </div>
+        <div class="gallery-item">
+            <img src="{% static 'images/img11.jpeg' %}" alt="Fresh Lime Soda">
+            <div class="overlay">Fresh Lime Refreshers</div>
+        </div>
+    </div>
+</section>
+
+<section class="section-shell">
+    <div class="section-head">
+        <div>
+            <h2>Find Us</h2>
+            <p>Guests can discover the location and quickly move into bookings or direct contact.</p>
+        </div>
+        <a href="{% url 'booking' %}" class="solid-btn">Reserve Now</a>
+    </div>
+    <iframe
+        class="map-frame"
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3802.9284821750557!2d77.20902117606178!3d28.61393968245225!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce36b30e34b1d%3A0x6e4a22f6c28e6c20!2sConnaught%20Place%2C%20New%20Delhi%2C%20Delhi%20110001!5e0!3m2!1sen!2sin!4v1699999999999"
+        allowfullscreen=""
+        loading="lazy"></iframe>
+</section>
+
+
+
+<div class="booking-success-modal" id="bookingSuccessModal" aria-hidden="true">
+    <div class="booking-success-card">
+        <div class="booking-success-badge">✓</div>
+        <h3>Booking Confirmed</h3>
+        <p>Your table request has been sent successfully. We are ready to welcome you.</p>
+        <button type="button" class="solid-btn" id="closeBookingSuccess">Continue</button>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/index-page.js' %}"></script>
+{% endblock %}

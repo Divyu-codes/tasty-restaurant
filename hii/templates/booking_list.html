@@ -1,0 +1,303 @@
+{% extends 'base.html' %}
+
+{% block title %}All Bookings{% endblock %}
+
+{% block content %}
+<style>
+    .bookings-page {
+        display: grid;
+        gap: 24px;
+    }
+
+    .bookings-hero,
+    .bookings-panel {
+        padding: 32px 28px;
+        border-radius: 30px;
+        background: rgba(255, 251, 248, 0.94);
+        border: 1px solid rgba(33, 25, 23, 0.06);
+        box-shadow: 0 18px 45px rgba(33, 25, 23, 0.08);
+    }
+
+    .bookings-hero {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        gap: 18px;
+        flex-wrap: wrap;
+    }
+
+    .bookings-hero h1 {
+        margin: 0 0 10px;
+        font-size: clamp(2rem, 4vw, 3.4rem);
+        line-height: 1.05;
+    }
+
+    .bookings-hero p {
+        margin: 0;
+        max-width: 760px;
+        color: #6f6662;
+        line-height: 1.8;
+    }
+
+    .bookings-count {
+        padding: 16px 18px;
+        border-radius: 22px;
+        background: linear-gradient(135deg, #201a19 0%, #3d2d2b 100%);
+        color: white;
+        min-width: 160px;
+        text-align: center;
+        box-shadow: 0 18px 45px rgba(33, 25, 23, 0.18);
+    }
+
+    .bookings-count strong {
+        display: block;
+        font-size: 2rem;
+        line-height: 1;
+        margin-bottom: 6px;
+    }
+
+    .bookings-table-wrap {
+        overflow-x: auto;
+        border-radius: 24px;
+        background: white;
+        border: 1px solid rgba(33, 25, 23, 0.06);
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .bookings-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 1100px;
+        table-layout: auto;
+    }
+
+    .bookings-table thead th {
+        padding: 18px 16px;
+        text-align: left;
+        background: #201a19;
+        color: white;
+        font-size: 0.95rem;
+        white-space: nowrap;
+        font-weight: 600;
+    }
+
+    .bookings-table thead th:nth-child(1) { width: 15%; }
+    .bookings-table thead th:nth-child(2) { width: 20%; }
+    .bookings-table thead th:nth-child(3) { width: 12%; }
+    .bookings-table thead th:nth-child(4) { width: 10%; }
+    .bookings-table thead th:nth-child(5) { width: 10%; }
+    .bookings-table thead th:nth-child(6) { width: 8%; }
+    .bookings-table thead th:nth-child(7) { width: 25%; }
+
+    .bookings-table tbody td {
+        padding: 18px 16px;
+        border-top: 1px solid rgba(33, 25, 23, 0.08);
+        vertical-align: middle;
+        color: #3e3633;
+        word-break: break-word;
+        word-wrap: break-word;
+    }
+
+    .bookings-table tbody tr:hover {
+        background: #fff8f4;
+    }
+
+    .booking-name {
+        font-weight: 700;
+        color: #201a19;
+        overflow-wrap: break-word;
+    }
+
+    .muted-cell {
+        color: #7a6f6a;
+        overflow-wrap: break-word;
+        font-size: 0.95rem;
+    }
+
+    .booking-chip {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 7px 10px;
+        border-radius: 999px;
+        background: #fff1ec;
+        color: #b85a3d;
+        font-size: 0.84rem;
+        font-weight: 600;
+        white-space: normal;
+        min-width: fit-content;
+    }
+
+    .booking-request {
+        max-width: 100%;
+        line-height: 1.7;
+        color: #5f5551;
+        overflow-wrap: break-word;
+        word-break: break-word;
+        font-size: 0.95rem;
+    }
+
+    .bookings-mobile {
+        display: none;
+        gap: 16px;
+    }
+
+    .booking-card {
+        padding: 20px;
+        border-radius: 24px;
+        background: white;
+        border: 1px solid rgba(33, 25, 23, 0.06);
+        box-shadow: 0 14px 34px rgba(33, 25, 23, 0.08);
+    }
+
+    .booking-card h3 {
+        margin: 0 0 14px;
+        font-size: 1.2rem;
+    }
+
+    .booking-card-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-bottom: 14px;
+    }
+
+    .booking-card-grid div,
+    .booking-card-request {
+        padding: 12px 14px;
+        border-radius: 16px;
+        background: #fff8f4;
+    }
+
+    .booking-card strong,
+    .booking-card-request strong {
+        display: block;
+        margin-bottom: 4px;
+        font-size: 0.88rem;
+        color: #7a6f6a;
+    }
+
+    .empty-bookings {
+        padding: 34px 24px;
+        border-radius: 24px;
+        background: white;
+        border: 1px solid rgba(33, 25, 23, 0.06);
+        text-align: center;
+    }
+
+    .empty-bookings h3 {
+        margin: 0 0 10px;
+    }
+
+    .empty-bookings p {
+        margin: 0;
+        color: #6f6662;
+    }
+
+    @media (max-width: 900px) {
+        .bookings-hero,
+        .bookings-panel {
+            padding: 24px 18px;
+        }
+
+        .bookings-table-wrap {
+            display: none;
+        }
+
+        .bookings-mobile {
+            display: grid;
+        }
+    }
+
+    @media (max-width: 560px) {
+        .booking-card-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<section class="bookings-page">
+    <div class="bookings-hero">
+        <div>
+            <h1>All Table Bookings</h1>
+            <p>This page now shows bookings in a clean dashboard style so names, timing, guests, and requests are easy to read on both desktop and mobile.</p>
+        </div>
+        <div class="bookings-count">
+            <strong>{{ bookings|length }}</strong>
+            <span>Total Bookings</span>
+        </div>
+    </div>
+
+    <div class="bookings-panel">
+        {% if bookings %}
+        <div class="bookings-table-wrap">
+            <table class="bookings-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Guests</th>
+                        <th>Requests</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for booking in bookings %}
+                    <tr>
+                        <td class="booking-name">{{ booking.name }}</td>
+                        <td class="muted-cell">{{ booking.email }}</td>
+                        <td class="muted-cell">{{ booking.phone }}</td>
+                        <td><span class="booking-chip">{{ booking.date }}</span></td>
+                        <td><span class="booking-chip">{{ booking.time }}</span></td>
+                        <td>{{ booking.guests }}</td>
+                        <td class="booking-request">{{ booking.special_requests|default:"No special request" }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="bookings-mobile">
+            {% for booking in bookings %}
+            <div class="booking-card">
+                <h3>{{ booking.name }}</h3>
+                <div class="booking-card-grid">
+                    <div>
+                        <strong>Email</strong>
+                        <span>{{ booking.email }}</span>
+                    </div>
+                    <div>
+                        <strong>Phone</strong>
+                        <span>{{ booking.phone }}</span>
+                    </div>
+                    <div>
+                        <strong>Date</strong>
+                        <span>{{ booking.date }}</span>
+                    </div>
+                    <div>
+                        <strong>Time</strong>
+                        <span>{{ booking.time }}</span>
+                    </div>
+                    <div>
+                        <strong>Guests</strong>
+                        <span>{{ booking.guests }}</span>
+                    </div>
+                </div>
+                <div class="booking-card-request">
+                    <strong>Special Request</strong>
+                    <span>{{ booking.special_requests|default:"No special request" }}</span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-bookings">
+            <h3>No bookings yet</h3>
+            <p>Once reservations are created, they will appear here in a clean list.</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
